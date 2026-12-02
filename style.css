@@ -5,14 +5,15 @@
   padding: 0;
   box-sizing: border-box;
   font-family: "Merienda", cursive;
-  font-optical-sizing: auto;
-  font-weight: 400;
-  font-style: normal;
 }
 
 body {
-  background-color: rgb(232, 238, 238);
+  min-height: 100vh;
+  background: linear-gradient(135deg, #0B1020, #17102B, #0B1020);
+  color: white;
 }
+
+/* Main Container */
 
 .container {
   margin-top: 40px;
@@ -20,87 +21,190 @@ body {
   flex-direction: column;
   justify-content: center;
   align-items: center;
+  padding: 20px;
 }
+
+/* Heading */
+
+h1 {
+  color: #C4B5FD;
+  text-align: center;
+  margin-bottom: 15px;
+  text-shadow: 0 0 20px rgba(139, 92, 246, 0.25);
+}
+
+/* Input Container */
 
 .input {
   width: 100%;
   max-width: 500px;
   text-align: center;
   padding: 20px;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(192, 132, 252, 0.3);
+  border-radius: 20px;
+  box-shadow: 0 0 30px rgba(139, 92, 246, 0.1);
+  transition: 0.3s ease;
 }
 
-.input input {
-  border: none;
-  outline: none;
-  padding: 12px;
-  margin-block: 12px;
-  border-radius: 4px;
-  font-size: 16px;
+.input:hover {
+  border-color: #A78BFA;
+  box-shadow: 0 0 35px rgba(139, 92, 246, 0.18);
 }
+
+/* Text Input */
 
 .input input[type="text"] {
   width: 70%;
-  color: #3da33d;
+  padding: 12px;
+  margin-block: 12px;
+  border: 1px solid #34304B;
+  outline: none;
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.06);
+  color: white;
+  font-size: 14px;
+  transition: 0.3s ease;
 }
 
+.input input[type="text"]::placeholder {
+  color: #9CA3AF;
+}
+
+.input input[type="text"]:focus {
+  border-color: #A78BFA;
+  box-shadow: 0 0 12px rgba(167, 139, 250, 0.2);
+}
+
+/* Add Button */
+
 .input input[type="button"] {
-  background-color: #3da33d;
-  color: #fff;
-  font-weight: 700;
-  margin-left: 8px;
-  cursor: pointer;
   padding: 12px 20px;
+  margin-left: 8px;
+  border: none;
+  border-radius: 10px;
+  background: linear-gradient(90deg, #8B5CF6, #6366F1);
+  color: white;
+  font-weight: 700;
+  cursor: pointer;
+  transition: 0.3s ease;
 }
 
 .input input[type="button"]:hover {
-  background-color: #60b160;
+  background: linear-gradient(90deg, #A78BFA, #818CF8);
+  box-shadow: 0 5px 18px rgba(139, 92, 246, 0.3);
+  transform: translateY(-2px);
 }
+
+/* Todo List */
 
 ul {
   width: 100%;
-  max-width: 450px;
-  /* display: flex;
-  justify-content: center;
-  flex-direction: column;
-  align-items: center; */
+  max-width: 500px;
+  margin-top: 15px;
 }
+
+/* Todo Items */
 
 ul li {
   list-style: none;
-  
-  border: 0.128px solid #a19f9f;
   margin-block: 12px;
-  border-radius: 8px;
-  padding: 6px 12px;
-  background-color: #fff;
+  padding: 12px;
+  border: 1px solid #34304B;
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.05);
   display: flex;
   align-items: center;
   justify-content: space-between;
+  gap: 8px;
+  transition: 0.3s ease;
 }
-ul li:hover{
-  background-color: #cbcaca;
+
+ul li:hover {
+  background: rgba(139, 92, 246, 0.12);
+  border-color: #8B5CF6;
+  transform: translateY(-2px);
 }
+
+/* Todo Text */
+
 ul li p {
   flex-grow: 1;
+  overflow-wrap: anywhere;
+  font-size: 14px;
+  color: #E5E7EB;
 }
+
+/* Common Buttons */
 
 .btn {
   width: 65px;
+  min-width: 65px;
   height: 35px;
-  margin-left: 10px;
+  margin-left: 5px;
   border: none;
-  border-radius:6px ;
+  border-radius: 8px;
+  font-weight: 700;
+  transition: 0.3s ease;
 }
 
+/* Edit Button */
+
 .Edit {
-  background-color: #3da33d;
-  color: #fff;
-  font-weight: 700;
+  background: linear-gradient(90deg, #8B5CF6, #6366F1);
+  color: white;
   cursor: pointer;
 }
-.Delete{
-  background-color: #fa2a2afb;
-  color: #fff;
-  font-weight: 700;
+
+.Edit:hover {
+  box-shadow: 0 0 15px rgba(139, 92, 246, 0.4);
+  transform: translateY(-2px);
+}
+
+/* Delete Button */
+
+.Delete {
+  background: #E11D48;
+  color: white;
   cursor: pointer;
+}
+
+.Delete:hover {
+  background: #FB7185;
+  box-shadow: 0 0 15px rgba(244, 63, 94, 0.25);
+  transform: translateY(-2px);
+}
+
+/* Mobile Responsive */
+
+@media (max-width: 500px) {
+  .container {
+    margin-top: 20px;
+    padding: 12px;
+  }
+
+  .input {
+    padding: 15px 10px;
+  }
+
+  .input input[type="text"] {
+    width: 100%;
+  }
+
+  .input input[type="button"] {
+    margin-left: 0;
+    width: 100%;
+  }
+
+  ul li {
+    padding: 10px 8px;
+    gap: 5px;
+  }
+
+  .btn {
+    width: 58px;
+    min-width: 58px;
+    margin-left: 0;
+    font-size: 12px;
+  }
 }

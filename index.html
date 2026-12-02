@@ -5,22 +5,181 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Document</title>
-  <link rel="stylesheet" href="./style.css">
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.3.1/css/all.min.css">
 </head>
+<style>
+  * {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', sans-serif;
+  }
+
+  body {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    background: linear-gradient(135deg, #0B1020, #17102B, #0B1020);
+    color: white;
+  }
+
+  /* Heading */
+  h1 {
+    font-size: 38px;
+    margin-bottom: 30px;
+    letter-spacing: 1px;
+    background: linear-gradient(90deg, #C084FC, #818CF8);
+    background-clip: text;
+    -webkit-background-clip: text;
+    color: transparent;
+    text-shadow: 0 0 30px rgba(168, 85, 247, 0.15);
+  }
+
+  /* Main Container */
+  .main-container {
+    width: 380px;
+    padding: 38px 32px;
+    background: rgba(255, 255, 255, 0.04);
+    border: 1px solid rgba(192, 132, 252, 0.3);
+    border-radius: 22px;
+    box-shadow: 0 0 40px rgba(139, 92, 246, 0.12);
+    backdrop-filter: blur(15px);
+    transition: 0.4s ease;
+  }
+
+  .main-container:hover {
+    border-color: #A78BFA;
+    box-shadow: 0 0 45px rgba(139, 92, 246, 0.22);
+    transform: translateY(-4px);
+  }
+
+  /* Form */
+  #form-register {
+    display: flex;
+    flex-direction: column;
+  }
+
+  /* Input Fields */
+  #form-register input {
+    width: 100%;
+    height: 48px;
+    padding: 0 15px;
+    margin-bottom: 17px;
+    background: rgba(255, 255, 255, 0.06);
+    border: 1px solid #34304B;
+    border-radius: 10px;
+    outline: none;
+    color: white;
+    font-size: 14px;
+    transition: 0.3s ease;
+  }
+
+  #form-register input::placeholder {
+    color: #9CA3AF;
+  }
+
+  #form-register input:focus {
+    border-color: #A78BFA;
+    box-shadow: 0 0 12px rgba(167, 139, 250, 0.2);
+    background: rgba(167, 139, 250, 0.06);
+  }
+
+  /* Buttons */
+  #btn-reg,
+  #form-register a button {
+    width: 100%;
+    height: 47px;
+    border: none;
+    border-radius: 10px;
+    background: linear-gradient(90deg, #8B5CF6, #6366F1);
+    color: white;
+    font-size: 15px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.3s ease;
+  }
+
+  #btn-reg:hover,
+  #form-register a button:hover {
+    background: linear-gradient(90deg, #A78BFA, #818CF8);
+    box-shadow: 0 5px 20px rgba(139, 92, 246, 0.3);
+    transform: translateY(-2px);
+  }
+
+  #form-register a {
+    display: block;
+    margin-top: 14px;
+    text-decoration: none;
+  }
+
+  #form-register a button {
+    background: transparent;
+    border: 1px solid #8B5CF6;
+    color: #C4B5FD;
+  }
+
+  #form-register a button:hover {
+    background: rgba(139, 92, 246, 0.12);
+  }
+
+  /* Mobile Responsive */
+  @media (max-width: 450px) {
+    h1 {
+      font-size: 30px;
+    }
+
+    .main-container {
+      width: 90%;
+      padding: 30px 22px;
+    }
+  }
+
+  .login-btn {
+    display: block;
+    text-align: center;
+    padding: 14px;
+    margin-top: 14px;
+    border: 1px solid #8B5CF6;
+    border-radius: 10px;
+    color: #C4B5FD;
+    text-decoration: none;
+    transition: 0.3s;
+  }
+
+  .login-btn:hover {
+    background: rgba(139, 92, 246, 0.15);
+  }
+
+  #form-register a {
+    margin-top: 18px;
+    text-align: center;
+    color: #C4B5FD;
+    font-size: 14px;
+    text-decoration: none;
+    transition: 0.3s ease;
+  }
+
+  #form-register a:hover {
+    color: #FFFFFF;
+    text-decoration: underline;
+  }
+</style>
 
 <body>
-
-  <div class="container">
-    <div class="input">
-      <h1>My to do list</h1>
-      <input type="text" placeholder="Add a new To do ...." id="inputbox">
-      <input type="button" value="Add" id="addbtn">
-    </div>
-    <ul class="todo-list" id="todolist">
-    </ul>
+  <h1>Todo list App</h1>
+  <div class="main-container">
+    <form action="" id="form-register">
+      <input type="name" placeholder="Please Enter Your Name" id="reg-name">
+      <br>
+      <input type="email" placeholder="Please Enter a Email" id="reg-email">
+      <br>
+      <input type="password" placeholder="PLease Enter a Password" id="reg-password">
+      <br>
+      <button type="submit" id="btn-reg">Register</button> <a href="./login.html">Login</a>
+    </form>
   </div>
-  <script src="./script.js"></script>
+  <script src="./script.js" type="module"></script>
 </body>
 
 </html>
